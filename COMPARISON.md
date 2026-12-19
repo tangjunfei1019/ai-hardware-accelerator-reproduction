@@ -14,7 +14,7 @@ English note: the same table in English is in [COMPARISON-en.md](COMPARISON-en.m
   23、26、28、29、30、36、40、41，以及 39（模拟器，不适用）；07、08、19、20、22、25、27、
   31、32、34、37、42、43、44 只提到量化/格式，未给单一固定位宽（表中已注明）。
 - 工作负载不确定：23 CIM-Tuner（未说明具体工作负载）、30 PIMeval（宽泛，无单一工作负载）、40 PIMSIM-NN（ResNet-18 示例，较窄）、41 CiMLoop（全栈建模，无单一工作负载）。
-- 本地运行状态：31 与 35 已按最新证据更新为“上游已运行”（见 `runs/` 文件夹），
+- 本地运行状态：22、25、26、31、35、44 已按最新证据更新为“上游已运行”（见 `runs/` 文件夹），
   与其文件夹内较旧的“未运行”文字不一致时，以 `runs/` 证据为准；23 的运行是 2026-10-31
   的历史记录（工具估算），不在本次新增的 `runs/` 内。
 
@@ -43,11 +43,11 @@ English note: the same table in English is in [COMPARISON-en.md](COMPARISON-en.m
 | 19 | [LoCaLUT](papers/19-202602-localut/README.md) | DRAM-PIM 上的 DNN 推理 | LUT 推理：多 MAC 打包进一次查表，LUT 规范化/去重 | 未说明（多精度） | 未给出（论文声称：几何平均加速约 1.82 倍） | 官方 + 骨架 | 骨架 |
 | 20 | [Memory Walls / PLENA](papers/20-202606-memory-walls/README.md) | 长上下文智能体 LLM 推理 | PLENA 系统：扁平脉动阵列 + 混合精度非对称量化 + PLENA_ISA | 混合精度（位宽未说明） | 未给出（论文声称：相对 A100 最高约 2.23 倍吞吐） | 未找到 + 骨架 | 骨架 |
 | 21 | [DCC](papers/21-202606-dcc/README.md) | 数据中心 ML 内核，PIM 上的端到端 LLM 推理 | 多层 PIM 抽象，数据分片到计算循环分片的映射 | 未说明 | 未给出（论文声称：HBM-PIM 最高约 7.68 倍加速） | 官方 + 骨架 | 骨架 |
-| 22 | [XBTorch](papers/22-202610-xbtorch/README.md) | 基于交叉阵列的深度学习推理与硬件感知训练 | PyTorch 原生交叉阵列建模：权映射为电导，器件变化与噪声注入 | 量化（位宽未说明） | 未给出（数字见原文表） | 官方 + 骨架 | 骨架 |
+| 22 | [XBTorch](papers/22-202610-xbtorch/README.md) | 基于交叉阵列的深度学习推理与硬件感知训练 | PyTorch 原生交叉阵列建模：权映射为电导，器件变化与噪声注入 | 量化（位宽未说明） | 未给出（数字见原文表） | 官方 + 骨架 | 上游已运行（见 runs/xbtorch-20261104） |
 | 23 | [CIM-Tuner](papers/23-202601-cim-tuner/README.md) | SRAM-CIM 硬件-映射协同探索（具体工作负载未说明） | SRAM-CIM 宏矩阵抽象 + 通用加速器模板，面积约束下联合搜索 | 未说明 | 未给出（论文声称：能效约 1.58 倍、吞吐约 2.11 倍；工具估算见注） | 官方 + 骨架 | 上游曾运行（2026-10-31：CIMMA 编译器 + 单算子模拟，工具估算，非硅片实测） |
 | 24 | [gem5-CIMD](papers/24-202610-gem5-cimd/README.md) | 全应用存内 DRAM 计算（KNN 案例） | gem5 内 DRAM 子阵列计算：扩展 ISA、子阵列感知地址映射 | 4–64 位（ISA 操作宽度） | 未给出 | 仿真器（官方）+ 骨架 | 骨架（gem5 构建未运行） |
-| 25 | [OpenACM](papers/25-202604-openacm/README.md) | SRAM 数字 CIM 上的代表性 CNN | SRAM 数字 CIM 编译器：精确/可调近似/对数量化乘法器库 | 近似乘法（位宽未说明） | 未给出（论文声称：代表性 CNN 节能最高约 64%） | 官方 + 骨架 | 骨架 |
-| 26 | [TetrisG-SDK](papers/26-202604-tetrisg-sdk/README.md) | 卷积层：CNN8、GoogLeNet、DenseNet40 | 移位复制核（SDK）映射 + 自适应窗口 + 分组卷积 | 未说明 | 未给出（论文声称：约 1.2–1.3 倍加速，模拟估算） | 官方 + 骨架 | 骨架 |
+| 25 | [OpenACM](papers/25-202604-openacm/README.md) | SRAM 数字 CIM 上的代表性 CNN | SRAM 数字 CIM 编译器：精确/可调近似/对数量化乘法器库 | 近似乘法（位宽未说明） | 未给出（论文声称：代表性 CNN 节能最高约 64%） | 官方 + 骨架 | 上游已运行（见 runs/openacm-20261105） |
+| 26 | [TetrisG-SDK](papers/26-202604-tetrisg-sdk/README.md) | 卷积层：CNN8、GoogLeNet、DenseNet40 | 移位复制核（SDK）映射 + 自适应窗口 + 分组卷积 | 未说明 | 未给出（论文声称：约 1.2–1.3 倍加速，模拟估算） | 官方 + 骨架 | 上游已运行（见 runs/tetrisg-20261104） |
 | 27 | [NeuroSim V1.5](papers/27-202600-neurosim-v15/README.md) | CIM 基准：CNN 与 Transformer（ViT 案例） | 混合 ACIM/DCIM 基准框架，TensorRT 后训练量化 + 统计噪声注入 | 量化（位宽未说明） | 未给出（论文声称：相对 V1.4 运行速度最高约 6.5 倍） | 仿真器（官方）+ 骨架 | 骨架 |
 | 28 | [DRAMatic](papers/28-202602-dramatic/README.md) | PIM 上的同态加密运算：BGV 乘法、NTT 等 | UPMEM 通用 PIM；RNS + NTT 多项式运算 | 未说明 | 未给出（论文声称：相对此前 UPMEM HE 实现约 334 倍） | 官方 + 骨架 | 未运行（需 UPMEM 硬件） |
 | 29 | [AHASD](papers/29-202604-ahasd/README.md) | 移动设备上的 LLM 自适应草稿推测解码 | 任务级异步：草稿模型在 PIM，目标模型在单 NPU 批量验证 | 未说明 | 未给出（论文声称：相对 GPU 基线吞吐最高约 4.2 倍，模拟） | 仿真器（官方）+ 骨架 | 骨架 |
@@ -65,4 +65,4 @@ English note: the same table in English is in [COMPARISON-en.md](COMPARISON-en.m
 | 41 | [CiMLoop](papers/41-202405-cimloop/README.md) | DNN 工作负载的存算一体全栈建模 | Timeloop + Accelergy v4：灵活规约横跨电路与架构，统计能量模型 | 未说明（与操作数值/数据表示相关，无单一固定位宽） | 未给出（统计模型比其他高精度模型快数个量级，相对说法，非峰值） | 仿真器（官方）+ 骨架 | 骨架 |
 | 42 | [PyPIM](papers/42-202411-pypim/README.md) | 张量运算与数据密集型基准（Python 张量 → PIM） | 数字忆阻 PIM：阵列内并行位运算，分区与双向操作；Python 库 → ISA → 微操作 | 整数与浮点（ISA 表，未给固定位宽） | 未给出（相对理论 PIM 界评估，非单一数字） | 仿真器（官方）+ 骨架 | 骨架（完整仿真需 GPU，未运行） |
 | 43 | [MICSim](papers/43-202501-micsim/README.md) | 混合信号 CIM 上的 CNN 与 Transformer 评估 | 模块化框架（源自 NeuroSim）：多量化算法、多电路/架构、多存储器件；统计平均模式 | 8 位（配置示例：权与输入） | 未给出（论文声称：统计平均模式比 NeuroSim 快约 9–32 倍，工具对比，非峰值） | 仿真器（官方）+ 骨架 | 骨架 |
-| 44 | [ASiM](papers/44-202510-asim/README.md) | SRAM 模拟 CIM 推理精度：CNN、ViT，ImageNet 规模 | 电荷域 SRAM ACiM 位级仿真：ADC 量化、位并行编码、模拟噪声；混合模拟-数字与多数表决 | 4/6/8 位（量化配置示例） | 未给出（精度导向工具；关键结论是 1 LSB 噪声可显著损害精度，非峰值） | 仿真器（官方）+ 骨架 | 骨架 |
+| 44 | [ASiM](papers/44-202510-asim/README.md) | SRAM 模拟 CIM 推理精度：CNN、ViT，ImageNet 规模 | 电荷域 SRAM ACiM 位级仿真：ADC 量化、位并行编码、模拟噪声；混合模拟-数字与多数表决 | 4/6/8 位（量化配置示例） | 未给出（精度导向工具；关键结论是 1 LSB 噪声可显著损害精度，非峰值） | 仿真器（官方）+ 骨架 | 上游已运行（见 runs/asim-20261116、runs/asim-noise005-20261120） |

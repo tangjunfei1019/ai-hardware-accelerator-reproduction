@@ -4,7 +4,7 @@ Chinese version: [CONTRIBUTING.md](CONTRIBUTING.md). This guide codifies rules a
 
 ## One paper = one folder
 
-- Folder name: `papers/NN-YYYYMM-slug/`, e.g. `papers/01-201712-sze-survey/`. `NN` is the sequential number; the next one is 40.
+- Folder name: `papers/NN-YYYYMM-slug/`, e.g. `papers/01-201712-sze-survey/`. `NN` is the sequential number; the next one is 45.
 - `YYYYMM` is the month of the paper's first publication, conference, journal issue, or open-source release, and must be verified. If only the year can be verified, use the placeholder `202600` and say so in the paper README. Do not invent a month, and do not present an arXiv month as a journal month (the one existing exception, paper 26 using an arXiv month as a fallback, was explicitly flagged when it was approved).
 - Inside each paper folder:
   - Analysis, bilingual side by side: `README.md` (Chinese) + `README-en.md` (English), with the same core method, numbers, links, and code provenance in both versions.
